@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="S Vignesh — Data Analytics portfolio featuring Python, exploratory data analysis, and data visualization projects.">
+  <title>S Vignesh | Data Analytics Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a2e;
+      --panel-2: #17223a;
+      --text: #edf3ff;
+      --muted: #a7b4ca;
+      --accent: #62e6c5;
+      --accent-2: #7da7ff;
+      --line: rgba(180, 200, 235, .15);
+      --shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(98,230,197,.12), transparent 27rem),
+        radial-gradient(circle at 5% 25%, rgba(125,167,255,.12), transparent 30rem),
+        var(--bg);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(11,16,32,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 25px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover, .text-link:hover { color: var(--accent); }
+    .hero { padding: 105px 0 90px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 55px; align-items: center; }
+    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .76rem; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.25rem); line-height: 1.04; letter-spacing: -.065em; margin: 18px 0 22px; }
+    h1 span { color: var(--accent); }
+    .intro { max-width: 650px; color: var(--muted); font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; font-weight: 700; border: 1px solid var(--line); transition: .2s ease; }
+    .button.primary { background: var(--accent); color: #07151a; border-color: var(--accent); }
+    .button:hover { transform: translateY(-2px); }
+    .button.secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-card {
+      padding: 28px; border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(145deg, rgba(23,34,58,.96), rgba(18,26,46,.8));
+      box-shadow: var(--shadow);
+    }
+    .orb { width: 78px; height: 78px; border-radius: 22px; display: grid; place-items: center; font-size: 2rem; color: #07151a; background: linear-gradient(135deg, var(--accent), var(--accent-2)); margin-bottom: 24px; }
+    .hero-card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    .hero-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .fact { background: rgba(255,255,255,.035); border: 1px solid var(--line); padding: 13px; border-radius: 12px; }
+    .fact strong { display: block; color: var(--accent); font-size: 1.15rem; }
+    .fact small { color: var(--muted); }
+    section { padding: 66px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.045em; margin: 8px 0; }
+    .section-head p { color: var(--muted); margin: 0; max-width: 650px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .panel { background: rgba(18,26,46,.78); border: 1px solid var(--line); border-radius: 18px; padding: 25px; }
+    .panel p { color: var(--muted); margin-top: 0; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .chip { color: #dce8ff; background: rgba(125,167,255,.1); border: 1px solid rgba(125,167,255,.22); border-radius: 999px; padding: 7px 12px; font-size: .85rem; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project { display: flex; flex-direction: column; min-height: 100%; background: linear-gradient(150deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 18px; padding: 25px; transition: .2s ease; }
+    .project:hover { transform: translateY(-4px); border-color: rgba(98,230,197,.45); }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .project-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: rgba(98,230,197,.1); font-size: 1.35rem; }
+    .project-type { color: var(--accent); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+    .project h3 { margin: 0 0 10px; font-size: 1.25rem; }
+    .project p { color: var(--muted); margin: 0 0 18px; }
+    .project .skill-list { margin-bottom: 22px; }
+    .project-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); display: flex; gap: 18px; }
+    .text-link { color: var(--text); font-size: .9rem; font-weight: 700; }
+    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 25px; background: linear-gradient(110deg, rgba(98,230,197,.12), rgba(125,167,255,.1)); border: 1px solid var(--line); border-radius: 20px; padding: 30px; }
+    .contact-box h2 { margin: 0 0 7px; font-size: 1.7rem; }
+    .contact-box p { margin: 0; color: var(--muted); }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 75px 0 55px; gap: 30px; }
+      .about-grid, .projects { grid-template-columns: 1fr; }
+      .nav-inner { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 10px; }
+      .nav-links { gap: 17px; flex-wrap: wrap; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">VIGNESH<span>.</span></a>
+      <div class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Data Analytics Portfolio</div>
+        <h1>Hi, I'm <span>S Vignesh.</span></h1>
+        <p class="intro">I explore data, uncover patterns, and turn raw information into clear insights. I work with Python and data visualization to understand real-world problems and communicate what the data reveals.</p>
+        <div class="actions">
+          <!-- Replace the # links below with your actual profile URLs. -->
+          <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">&nbsp;↗</span></a>
+          <a class="button secondary" href="https://github.com/shanmugamvignesh032-dotcom" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+          <a class="button secondary" href="mailto:shanmugamvignesh032@gmail.com">Contact me</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="orb" aria-hidden="true">⌘</div>
+        <h2>Curious mind. Data-driven approach.</h2>
+        <p>Interested in exploratory data analysis, practical problem-solving, and presenting findings in a meaningful way.</p>
+        <div class="quick-facts">
+          <div class="fact"><strong>Python</strong><small>Core tool</small></div>
+          <div class="fact"><strong>EDA</strong><small>Focus area</small></div>
+          <div class="fact"><strong>Insights</strong><small>Goal</small></div>
+          <div class="fact"><strong>Visuals</strong><small>Storytelling</small></div>
+        </div>
+      </aside>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">A little about me</div>
+          <h2>Turning data into understanding.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I am building my skills in data analytics through hands-on projects. My approach starts with understanding the dataset, cleaning and preparing the data, exploring trends, and using visualizations and statistics to communicate useful findings.</p>
+            <p>This portfolio highlights selected projects and the tools I use. I am always learning and looking for opportunities to apply analytical thinking to new datasets and challenges.</p>
+          </div>
+          <div class="panel" id="skills">
+            <h3 style="margin-top:0">Technical skills</h3>
+            <div class="skill-list">
+              <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span>
+              <span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">SciPy</span>
+              <span class="chip">Data Cleaning</span><span class="chip">Exploratory Data Analysis</span>
+              <span class="chip">Statistical Analysis</span><span class="chip">Data Visualization</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Selected work</div>
+          <h2>Projects</h2>
+          <p>A selection of data analysis projects demonstrating data preparation, exploration, statistical thinking, and visualization.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-top">
+              <div class="project-icon" aria-hidden="true">📊</div>
+              <span class="project-type">Exploratory Data Analysis</span>
+            </div>
+            <h3>Sales & Inventory Analysis</h3>
+            <p>Analyzes sales, inventory, and demand-supply patterns to explore business performance and identify opportunities for better inventory decisions. The workflow includes data cleaning, statistical analysis, and visual exploration.</p>
+            <div class="skill-list">
+              <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span>
+              <span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">SciPy</span>
+            </div>
+            <div class="project-footer">
+              <!-- Replace # with this project's GitHub repository URL. -->
+              <a class="text-link" href="https://github.com/shanmugamvignesh032-dotcom/AI-BASED-DEMAND-FORECASTING-FOR-SUPPLY-CHAIN-OPTIMIZATION" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <div class="project-icon" aria-hidden="true">🏥</div>
+              <span class="project-type">Data Analysis</span>
+            </div>
+            <h3>Hospital Data Analysis</h3>
+            <p>Explores hospital operations through patient admissions, doctor availability, medical expenses, and department-wise performance, using data cleaning, statistical analysis, and visualization to surface operational patterns.</p>
+            <div class="skill-list">
+              <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Data Cleaning</span>
+              <span class="chip">Statistics</span><span class="chip">Visualization</span>
+            </div>
+            <div class="project-footer">
+              <!-- Replace # with this project's GitHub repository URL. -->
+              <a class="text-link" href="https://github.com/shanmugamvignesh032-dotcom/Hospital" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Project visuals</div>
+          <h2>Project snapshots</h2>
+          <p>A visual preview of selected project work.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <h3>Sales & Inventory Analysis</h3>
+            <img src="project-images/sales-analysis.png" alt="Sales and inventory analysis project snapshot" style="width:100%;border-radius:12px;">
+          </article>
+          <article class="project">
+            <h3>Hospital Data Analysis</h3>
+            <img src="project-images/hospital-analysis.png" alt="Hospital data analysis project snapshot" style="width:100%;border-radius:12px;">
+          </article>
+          <article class="project">
+            <h3>Additional Project Snapshot 3</h3>
+            <img src="project-images/snapshot-3.png" alt="Additional project snapshot 3" style="width:100%;border-radius:12px;">
+          </article>
+          <article class="project">
+            <h3>Additional Project Snapshot 4</h3>
+            <img src="project-images/snapshot-4.png" alt="Additional project snapshot 4" style="width:100%;border-radius:12px;">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Achievements</div>
+          <h2>Certificates</h2>
+          <p>View or download my certificates.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <h3>Python Certificate</h3>
+            <a class="text-link" href="certificates/python-certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate ↗</a>
+          </article>
+          <article class="project">
+            <h3>Data Analytics Certificate</h3>
+            <a class="text-link" href="certificates/data-analytics-certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate ↗</a>
+          </article>
+          <article class="project">
+            <h3>Certificate 3</h3>
+            <a class="text-link" href="certificates/certificate-3.pdf" target="_blank" rel="noopener noreferrer">View certificate ↗</a>
+          </article>
+          <article class="project">
+            <h3>Certificate 4</h3>
+            <a class="text-link" href="certificates/certificate-4.pdf" target="_blank" rel="noopener noreferrer">View certificate ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="eyebrow">Get in touch</div>
+            <h2>Let's connect.</h2>
+            <p>Have a project, opportunity, or idea to discuss? I'd be glad to hear from you.</p>
+          </div>
+          <div class="actions" style="margin:0">
+            <a class="button primary" href="mailto:shanmugamvignesh032@gmail.com">Email me ↗</a>
+            <a class="button secondary" href="tel:+918328027519">Call me ☎</a>
+            <a class="button secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> S Vignesh. Built with HTML & CSS.</span>
+      <span>Designed for clarity, curiosity, and continuous learning.</span>
+    </div>
+  </footer>
+</body>
+</html>
